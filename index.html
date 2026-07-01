@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICE Detention Facility Check</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>ICE Detention Facility Check</h1>
+  <p class="subtitle">Search <span id="fac-count">~1,300</span> immigration detention facilities. 
+     Data from the <a href="https://deportationdata.org/" target="_blank" rel="noopener">Deportation Data Project</a> 
+     (FOIA-litigated ICE records, 1995–2025).</p>
+</header>
+
+<nav id="tabs">
+  <button class="tab active" data-tab="search">Search Facilities</button>
+  <button class="tab" data-tab="states">Browse by State</button>
+  <button class="tab" data-tab="about">About</button>
+</nav>
+
+<main>
+  <!-- Search Tab -->
+  <section id="tab-search" class="tab-content active">
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Type a facility name..." autocomplete="off">
+      <div id="search-results"></div>
+    </div>
+    <div id="search-help" class="help">
+      <p>Search by facility name. Results appear as you type.</p>
+    </div>
+  </section>
+
+  <!-- States Tab -->
+  <section id="tab-states" class="tab-content">
+    <div id="state-list" class="state-grid"></div>
+  </section>
+
+  <!-- About Tab -->
+  <section id="tab-about" class="tab-content">
+    <div class="about-content">
+      <h2>About This Tool</h2>
+      <p>This tool lets you look up ICE detention facilities by name or state to see detention volume, 
+         demographic breakdowns, and trends over time.</p>
+
+      <h3>What this IS</h3>
+      <ul>
+        <li>A search interface for publicly released ICE detention data</li>
+        <li>Facility-level profiles with detention counts, gender breakdowns, release reasons, and year trends</li>
+        <li>State-level browsing to see which facilities operate in each state</li>
+      </ul>
+
+      <h3>What this ISN'T</h3>
+      <ul>
+        <li>Real-time or current data — records span 1995–2025</li>
+        <li>Legal advice or immigration guidance</li>
+        <li>Complete — some facilities lack state information in the source data</li>
+        <li>Affiliated with ICE, DHS, or the Deportation Data Project</li>
+      </ul>
+
+      <h3>Data Source</h3>
+      <p>
+        <a href="https://deportationdata.org/" target="_blank" rel="noopener">Deportation Data Project</a> 
+        (UCLA) — ICE records obtained through years of FOIA litigation. The full DuckDB database 
+        contains 17.8 million records across 5 tables (detentions, arrests, removals, detainers, 
+        RCA decisions). <span id="meta-detail"></span>
+      </p>
+
+      <p class="footnote">
+        ICE detention is the largest immigration detention system in the world. 
+        This data exists because researchers fought for it. This tool exists so you can search it.
+      </p>
+    </div>
+  </section>
+
+  <!-- Detail Panel (overlay) -->
+  <section id="detail-panel" class="detail-overlay hidden">
+    <div class="detail-card">
+      <button id="detail-close" class="close-btn">&times;</button>
+      <div id="detail-content"></div>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

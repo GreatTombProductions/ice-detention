@@ -1,0 +1,11 @@
+{
+  "total_detentions": 8944408,
+  "total_facilities": 893,
+  "all_facilities": 1349,
+  "date_min": "1995-08-31",
+  "date_max": "2025-10-16",
+  "data_freshness": "June 2026",
+  "source": "Deportation Data Project (UCLA) \u2014 FOIA-litigated ICE data",
+  "source_url": "https://deportationdata.org/",
+  "duckdb_url": "https://huggingface.co/datasets/Nason/ice-database"
+}
